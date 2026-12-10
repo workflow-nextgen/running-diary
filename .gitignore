@@ -1,13 +1,40 @@
+# --- Datos personales: NUNCA al repositorio ---
+data/
+*.zip
+apple_health_export/
+export*.xml
+exportaci*
+*.gpx
+*.fit
+*.tcx
+# Excepcion: ficheros SINTETICOS de prueba
+!backend/tests/fixtures/
+!backend/tests/fixtures/**
+
+# --- Secretos ---
+.env
+.env.*
+*.pem
+
+# --- Python ---
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
-.env
 .pytest_cache/
 .coverage
 htmlcov/
 build/
 dist/
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Frontend ---
+node_modules/
+frontend/dist/
+
+# --- Editores ---
 .idea/
 .vscode/
