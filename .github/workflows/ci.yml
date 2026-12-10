@@ -11,3 +11,5 @@ permissions:
 jobs:
   ci:
     uses: Workflow-NextGen/pipelines/.github/workflows/python-ci.yml@main
+    with:
+      working-directory: backend
