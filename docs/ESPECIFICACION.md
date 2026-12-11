@@ -74,7 +74,7 @@ Repetir la misma exportación cada cierto tiempo. La deduplicación hace que sol
 - `workout-routes/*.gpx`: 39 rutas. Cada `Workout` las referencia con `WorkoutRoute > FileReference path="/workout-routes/route_<fecha>_<hora>.gpx"`. La ruta lleva **barra inicial**, así que se busca por nombre de fichero.
 - Cada `Workout` trae `WorkoutStatistics` (resumen) y `WorkoutEvent` (pausas y segmentos), y `WorkoutZoneGroup` en los más recientes.
 - **El pulso no va en el GPX.** Hay ~237.000 `Record` de pulso sueltos, que hay que **cruzar por ventana de tiempo** con cada carrera.
-- Mi histórico real: **36 carreras** (nov 2023 a dic 2026), de las que **19 tienen ruta GPS**. Hipótesis sin comprobar: las 17 sin ruta ni pulso son las de Nike Run Club (15) y Strava (2).
+- Mi histórico real: **36 carreras** (nov 2023 a dic 2026), de las que **19 tienen ruta GPS**. Comprobado con el parser: las 17 sin ruta son las 15 de Nike Run Club y 2 del Apple Watch. Las 2 de Strava sí tienen ruta. Tienen pulso 35 de las 36 (solo 1 carece de ruta y de pulso). Leer el ZIP de ~1 GB tarda ~21 s. Hay carreras muy cortas (la mínima, 0,02 km) que probablemente sean entrenamientos abortados: hace falta un umbral para descartarlas o marcarlas.
 - Orígenes: Apple Watch (115 entrenamientos), Nike Run Club (15), Strava (2) y Hevy (1).
 - Datos de carrera que graba el Apple Watch: potencia de carrera, velocidad, longitud de zancada, oscilación vertical y tiempo de contacto con el suelo. Estos tres últimos solo en 9 carreras.
 
@@ -178,7 +178,7 @@ Todo lo derivado se puede regenerar desde los ficheros originales, que son la fu
 |---|---|
 | La exportación de Salud es enorme y lenta | Streaming, segundo plano y uso poco frecuente |
 | La estructura real del `export.zip` difiere de lo supuesto | **Resuelto en la fase 0:** estructura verificada con mi export (sección 4) |
-| 17 de 36 carreras no tienen ruta ni pulso | Importarlas sin mapa y comprobar si son las de Nike Run Club |
+| 17 de 36 carreras no tienen ruta (15 de Nike Run Club y 2 del Apple Watch) | Importarlas sin mapa. Comprobado: 35 de 36 tienen pulso |
 | El pulso no va en el GPX y hay que cruzarlo por tiempo | Cubrirlo con tests sobre una carrera real anonimizada o sintética |
 | El ZIP con mis datos reales está en la carpeta del proyecto | Excluirlo del repo con `.gitignore` antes del primer commit |
 | Diferencias de métricas con Strava o con el reloj | Documentarlo y versionar las métricas |
